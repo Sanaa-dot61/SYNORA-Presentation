@@ -135,7 +135,7 @@ export const App: React.FC = () => {
           <HeroSection theme={theme} onNavigate={navigateTo} />
           <ProblemSection />
           <EcosystemSection theme={theme} onInspectRole={inspectRole} />
-          <RolesSection activeRole={selectedRole} onSelectRole={setSelectedRole} />
+          <RolesSection activeRole={selectedRole} theme={theme} onSelectRole={setSelectedRole} />
           <CoreFeaturesSection />
           <ArchitectureSection />
           <TechStackSection />

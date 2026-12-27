@@ -19,6 +19,14 @@ export const PRESENTATION_SECTIONS: SectionNavItem[] = [
   { id: 'closing', num: '09', label: 'Conclusion', shortLabel: 'Finale' },
 ];
 
+export interface RoleScreen {
+  slug: string;
+  route: string;
+  name: string;
+  purpose: string;
+  officialTitle?: string;
+}
+
 export interface RoleDefinition {
   key: RoleKey;
   title: string;
@@ -33,7 +41,7 @@ export interface RoleDefinition {
   description: string;
   permissions: string[];
   restricted?: string;
-  screens: { route: string; name: string; purpose: string }[];
+  screens: RoleScreen[];
   metrics: { label: string; value: string; delta: string; positive?: boolean }[];
 }
 
@@ -44,7 +52,7 @@ export const ROLE_DEFINITIONS: RoleDefinition[] = [
     shortTitle: 'Admin',
     demoId: 'ADM-1001',
     demoName: 'System Administrator',
-    routeCount: 9,
+    routeCount: 10,
     accent: '#4F86F7',
     accentSoft: 'rgba(79, 134, 247, 0.14)',
     scopeBadge: 'Global University Scope',
@@ -60,15 +68,16 @@ export const ROLE_DEFINITIONS: RoleDefinition[] = [
       'Multi-Filter Compliance Reports & CSV / Excel Exports',
     ],
     screens: [
-      { route: '/admin/dashboard', name: 'Admin Dashboard', purpose: 'KPIs, Course Chart, Live Widget & Risk Alerts' },
-      { route: '/admin/students', name: 'Students Management', purpose: 'Search, Filter by Face ID & Bulk Excel Import' },
-      { route: '/admin/faculty', name: 'Faculty Management', purpose: 'Doctors & TAs CRUD and Department Assignment' },
-      { route: '/admin/courses', name: 'Courses & Enrollments', purpose: 'Offerings & Pending Enrollment Request Queue' },
-      { route: '/admin/lectures', name: 'Lectures & Timetables', purpose: 'Recurring Rules, Running Toggle & Absence Thresholds' },
-      { route: '/admin/face-id', name: 'Face ID Management', purpose: '4-Point Evaluation Review & Admin-Assisted Capture' },
-      { route: '/admin/live-monitor', name: 'Live Classroom Monitor', purpose: 'Running Lectures, Brackets & Telemetry' },
-      { route: '/admin/attendance', name: 'Attendance Records', purpose: 'Manual Status Override with Documented Reason' },
-      { route: '/admin/reports', name: 'Reports & Analytics', purpose: 'Compliance Breakdown & SheetJS / CSV Export' },
+      { slug: 'dashboard', route: '/admin/dashboard', name: 'Dashboard', officialTitle: 'Admin Dashboard', purpose: 'KPIs, Course Chart, Live Widget & Risk Alerts' },
+      { slug: 'students', route: '/admin/students', name: 'Students', officialTitle: 'Students Management', purpose: 'Search, Filter by Face ID & Bulk Excel Import' },
+      { slug: 'courses', route: '/admin/courses', name: 'Courses', officialTitle: 'Courses & Enrollments', purpose: 'Offerings & Pending Enrollment Request Queue' },
+      { slug: 'faculty', route: '/admin/faculty', name: 'Faculty', officialTitle: 'Faculty Management', purpose: 'Doctors & TAs CRUD and Department Assignment' },
+      { slug: 'lectures', route: '/admin/lectures', name: 'Lectures', officialTitle: 'Lectures & Timetables', purpose: 'Recurring Rules, Running Toggle & Absence Thresholds' },
+      { slug: 'face-id', route: '/admin/face-id', name: 'Face ID', officialTitle: 'Face ID Management', purpose: '4-Point Evaluation Review & Admin-Assisted Capture' },
+      { slug: 'attendance', route: '/admin/attendance', name: 'Attendance', officialTitle: 'Attendance Records', purpose: 'Manual Status Override with Documented Reason' },
+      { slug: 'live-monitor', route: '/admin/live-monitor', name: 'Live Monitor', officialTitle: 'Live Classroom Monitor', purpose: 'Running Lectures, Brackets & Telemetry' },
+      { slug: 'reports', route: '/admin/reports', name: 'Reports', officialTitle: 'Reports & Analytics', purpose: 'Compliance Breakdown & SheetJS / CSV Export' },
+      { slug: 'settings', route: '/settings', name: 'Settings', officialTitle: 'Settings & Preferences', purpose: 'Theme Mode, Notifications & Demo Data Reset' },
     ],
     metrics: [
       { label: 'Active Courses', value: '5 Core', delta: 'CS / IS Dept', positive: true },
@@ -82,7 +91,7 @@ export const ROLE_DEFINITIONS: RoleDefinition[] = [
     shortTitle: 'Doctor',
     demoId: 'DOC-2001',
     demoName: 'Dr. Rehab Emad El-Dein',
-    routeCount: 4,
+    routeCount: 5,
     accent: '#2DD4BF',
     accentSoft: 'rgba(45, 212, 191, 0.14)',
     scopeBadge: 'Assigned Courses Scope',
@@ -98,10 +107,11 @@ export const ROLE_DEFINITIONS: RoleDefinition[] = [
       'Course-Scoped Excel Attendance Export',
     ],
     screens: [
-      { route: '/faculty/dashboard', name: 'Faculty Dashboard', purpose: 'Assigned Course Overview & Today’s Sessions' },
-      { route: '/faculty/schedule', name: 'My Assigned Schedule', purpose: 'Recurring Lecture Rules & Session Dates' },
-      { route: '/faculty/attendance', name: 'Course Attendance', purpose: 'Student % Tracking, Overrides & Export' },
-      { route: '/faculty/incidents', name: 'Incidents & Enrollments', purpose: 'Resolve Incidents & Approve Course Requests' },
+      { slug: 'dashboard', route: '/faculty/dashboard', name: 'Dashboard', officialTitle: 'Faculty Dashboard', purpose: 'Assigned Course Overview & Today’s Sessions' },
+      { slug: 'schedule', route: '/faculty/schedule', name: 'Course Schedule', officialTitle: 'My Assigned Schedule', purpose: 'Recurring Lecture Rules & Session Dates' },
+      { slug: 'attendance', route: '/faculty/attendance', name: 'Attendance', officialTitle: 'Course Attendance', purpose: 'Student % Tracking, Overrides & Export' },
+      { slug: 'incidents', route: '/faculty/incidents', name: 'Incidents & Course Enrollment Requests', officialTitle: 'Enrollments & Incidents', purpose: 'Resolve Incidents & Approve Course Requests' },
+      { slug: 'settings', route: '/settings', name: 'Settings', officialTitle: 'Settings & Preferences', purpose: 'Theme Mode, Notifications & Demo Data Reset' },
     ],
     metrics: [
       { label: 'Assigned Courses', value: 'DSA & AI', delta: 'CS Department', positive: true },
@@ -115,7 +125,7 @@ export const ROLE_DEFINITIONS: RoleDefinition[] = [
     shortTitle: 'TA',
     demoId: 'TA-2010',
     demoName: 'T.A. Alaa Nagy',
-    routeCount: 4,
+    routeCount: 5,
     accent: '#818CF8',
     accentSoft: 'rgba(129, 140, 248, 0.15)',
     scopeBadge: 'Section Operations Scope',
@@ -131,10 +141,11 @@ export const ROLE_DEFINITIONS: RoleDefinition[] = [
     restricted:
       'Per DEC-004: TAs intentionally do NOT have global enrollment approval, user CRUD, or unrestricted institutional report exports.',
     screens: [
-      { route: '/faculty/dashboard', name: 'TA Workspace', purpose: 'Section Progress & Upcoming Lab Sessions' },
-      { route: '/faculty/schedule', name: 'Section Schedule', purpose: 'Assigned Labs & Room Assignments' },
-      { route: '/faculty/attendance', name: 'Section Attendance', purpose: 'Attendance Review & Manual Adjustments' },
-      { route: '/faculty/incidents', name: 'Incident Logs', purpose: 'Report & Resolve Session Incidents' },
+      { slug: 'dashboard', route: '/faculty/dashboard', name: 'Dashboard', officialTitle: 'TA Workspace', purpose: 'Section Progress & Upcoming Lab Sessions' },
+      { slug: 'schedule', route: '/faculty/schedule', name: 'Assigned Sections', officialTitle: 'Section Schedule', purpose: 'Assigned Labs & Room Assignments' },
+      { slug: 'attendance', route: '/faculty/attendance', name: 'Section Attendance', officialTitle: 'Section Attendance', purpose: 'Attendance Review & Manual Adjustments' },
+      { slug: 'incidents', route: '/faculty/incidents', name: 'Incidents', officialTitle: 'Incident Logs', purpose: 'Report & Resolve Session Incidents' },
+      { slug: 'settings', route: '/settings', name: 'Settings', officialTitle: 'Settings & Preferences', purpose: 'Theme Mode, Notifications & Demo Data Reset' },
     ],
     metrics: [
       { label: 'Assigned Sections', value: 'Lab B-204', delta: 'Group A & B', positive: true },
@@ -148,7 +159,7 @@ export const ROLE_DEFINITIONS: RoleDefinition[] = [
     shortTitle: 'Student',
     demoId: '20234',
     demoName: 'Omar Khaled',
-    routeCount: 7,
+    routeCount: 8,
     accent: '#38BDF8',
     accentSoft: 'rgba(56, 189, 248, 0.14)',
     scopeBadge: 'Personal Academic & AI Scope',
@@ -165,13 +176,14 @@ export const ROLE_DEFINITIONS: RoleDefinition[] = [
       'Synchronized Study Planner with Auto-Synced Lectures',
     ],
     screens: [
-      { route: '/student/dashboard', name: 'Student Dashboard', purpose: 'Compliance Ring, Risk Alert & Planner Preview' },
-      { route: '/student/courses', name: 'My Courses', purpose: 'Enrolled Courses % & Browse Offerings' },
-      { route: '/student/timetable', name: 'University Timetable', purpose: 'Auto-Filtered by IS • Year 3 • Group A' },
-      { route: '/student/attendance', name: 'Attendance History', purpose: 'Presence % Logs & Remaining Absences' },
-      { route: '/student/face-id', name: 'Face ID Registration', purpose: '5-Angle Guide, Eval Results & Lock State' },
-      { route: '/student/assistant', name: 'AI Academic Assistant', purpose: 'Text & Voice Extraction with Editable Preview' },
-      { route: '/student/planner', name: 'Study Planner', purpose: 'Tasks, Subtasks, Reminders & Auto-Sync' },
+      { slug: 'dashboard', route: '/student/dashboard', name: 'Dashboard', officialTitle: 'Student Dashboard', purpose: 'Compliance Ring, Risk Alert & Planner Preview' },
+      { slug: 'courses', route: '/student/courses', name: 'My Courses', officialTitle: 'My Courses & Enrollment', purpose: 'Enrolled Courses % & Browse Offerings' },
+      { slug: 'timetable', route: '/student/timetable', name: 'Timetable', officialTitle: 'University Timetable', purpose: 'Auto-Filtered by IS • Year 3 • Group A' },
+      { slug: 'attendance', route: '/student/attendance', name: 'Attendance', officialTitle: 'My Attendance History', purpose: 'Presence % Logs & Remaining Absences' },
+      { slug: 'face-id', route: '/student/face-id', name: 'Face ID', officialTitle: 'Face ID Registration', purpose: '5-Angle Guide, Eval Results & Lock State' },
+      { slug: 'assistant', route: '/student/assistant', name: 'AI Assistant', officialTitle: 'AI Academic Assistant', purpose: 'Text & Voice Extraction with Editable Preview' },
+      { slug: 'planner', route: '/student/planner', name: 'Study Planner', officialTitle: 'Synchronized Study Planner', purpose: 'Tasks, Subtasks, Reminders & Auto-Sync' },
+      { slug: 'settings', route: '/settings', name: 'Settings', officialTitle: 'Settings & Preferences', purpose: 'Theme Mode, Notifications & Demo Data Reset' },
     ],
     metrics: [
       { label: 'Compliance Score', value: '82%', delta: '2 Absences Left', positive: false },
